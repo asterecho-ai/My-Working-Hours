@@ -1,5 +1,5 @@
 /* My Hours 5: static offline cache, isolated to this repository scope. */
-const CACHE='my-hours-next-v5-mobile-501:'+self.registration.scope;
+const CACHE='my-hours-next-v5-minimal-502:'+self.registration.scope;
 const HOME=new URL('index.html',self.registration.scope).href;
 const SDK='https://telegram.org/js/telegram-web-app.js';
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.add(new Request(HOME,{cache:'reload'}));try{const r=await fetch(SDK,{mode:'no-cors'});await cache.put(SDK,r);}catch{}await self.skipWaiting();})()));
